@@ -88,7 +88,11 @@ const WhatsAppDialog = ({ open, onClose, report, onSentSuccess }) => {
     if (report) {
       const pName = patient.name || 'Patient';
       const regNo = patient.regNo ? ` (Reg No: ${patient.regNo})` : '';
-      const viewLink = patient.updationLinks?.viewLink || report?.driveLinks?.viewLink || report?.driveViewLink || '';
+      const viewLink = report?.patient?.updationLinks?.viewLink || 
+                       report?.reportDisplayData?.patient?.updationLinks?.viewLink || 
+                       patient.updationLinks?.viewLink || 
+                       report?.driveLinks?.viewLink || 
+                       report?.driveViewLink || '';
       const linkText = viewLink ? `\n\n📄 You can also view/download online:\n${viewLink}` : '';
       setCaption(
         `Dear ${pName},\n\nYour diagnostic test report${regNo} from *Sri Sai Durga Diagnostics* is attached as a PDF.${linkText}\n\nFor any queries, please feel free to reach out to our laboratory.\n\nThank you for choosing *Sri Sai Durga Diagnostics*.`
