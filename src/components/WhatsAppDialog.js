@@ -248,8 +248,10 @@ const WhatsAppDialog = ({ open, onClose, report, onSentSuccess }) => {
       }, 2200);
     } catch (err) {
       console.error('Error sending WhatsApp report:', err);
-      const msg = err.response?.data?.message || err.message || 'Failed to send PDF report via WhatsApp.';
-      setError(msg);
+      const data = err.response?.data || {};
+      const baseMsg = data.message || err.message || 'Failed to send PDF report via WhatsApp.';
+      const stepInfo = data.step ? ` [Step: ${data.step}]` : '';
+      setError(`${baseMsg}${stepInfo}`);
       // Sync latest connection status immediately if send failed due to link drop
       fetchStatus();
     } finally {
